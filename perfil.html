@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agende sua consulta</title>
+  <meta name="description" content="Agende sua consulta de nutrição online.">
+  <meta name="theme-color" content="#f8f4ec">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/base.css">
+  <style>
+    .estado { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px; gap: 14px; }
+    .estado p { color: var(--texto-suave); margin: 0; max-width: 420px; }
+    .carregando { width: 34px; height: 34px; border-radius: 50%; border: 3px solid var(--oliva-claro); border-top-color: var(--oliva); animation: gira 0.9s linear infinite; }
+    @keyframes gira { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+  <div class="estado" id="carregando" aria-live="polite"><div class="carregando" aria-hidden="true"></div><p>Carregando…</p></div>
+
+  <div class="estado" id="nao-encontrado" hidden>
+    <h1>Site não encontrado</h1>
+    <p>Não existe nenhum site neste endereço. Confira se o link está certinho.</p>
+    <a class="btn btn-secundario" href="/">Criar o meu site</a>
+  </div>
+
+  <div class="estado" id="erro" hidden>
+    <h1>Ops!</h1>
+    <p>Não conseguimos carregar esta página agora. Tente de novo em instantes.</p>
+    <button class="btn btn-secundario" type="button" onclick="location.reload()">Tentar de novo</button>
+  </div>
+
+  <div id="site" hidden></div>
+
+  <script type="module">
+    import { montarModelo, urlFoto } from "/assets/modelo.mjs";
+
+    const mostrar = (id) => {
+      for (const x of ["carregando", "nao-encontrado", "erro", "site"]) document.getElementById(x).hidden = x !== id;
+    };
+
+    const slug = decodeURIComponent(location.pathname.split("/").filter(Boolean)[0] || "").toLowerCase();
+
+    try {
+      if (!/^[a-z0-9-]{3,40}$/.test(slug)) { mostrar("nao-encontrado"); }
+      else {
+        const r = await fetch(`/api/perfis/${encodeURIComponent(slug)}`);
+        if (r.status === 404) { mostrar("nao-encontrado"); }
+        else if (!r.ok) { throw new Error(r.status); }
+        else {
+          const p = await r.json();
+          document.title = `${p.nome}${p.profissao ? " · " + p.profissao : ""} | Agende sua consulta`;
+          if (p.texto) document.querySelector('meta[name="description"]').content = p.texto.slice(0, 160);
+          montarModelo(document.getElementById("site"))(p, urlFoto(p));
+          mostrar("site");
+        }
+      }
+    } catch (e) {
+      console.error(e);
+      mostrar("erro");
+    }
+  </script>
+</body>
+</html>

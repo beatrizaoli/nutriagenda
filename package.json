@@ -1,0 +1,12 @@
+{
+  "name": "nutriagenda",
+  "private": true,
+  "description": "Plataforma para nutricionistas criarem um site de agendamento a partir de um formulário",
+  "type": "module",
+  "scripts": {
+    "dev": "npx netlify-cli dev --offline"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^11.1.13"
+  }
+}

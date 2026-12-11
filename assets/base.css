@@ -1,0 +1,121 @@
+/* Cores, fontes e o modelo do site da nutricionista (classes .m-*). */
+:root {
+  --creme: #f8f4ec;
+  --creme-escuro: #efe8da;
+  --oliva: #5f6f3a;
+  --oliva-escuro: #4a572d;
+  --oliva-claro: #e6ead8;
+  --texto: #2f3327;
+  --texto-suave: #666b5c;
+  --branco: #ffffff;
+  --whats: #25a35a;
+  --whats-escuro: #1e8a4b;
+  --alerta: #a5461a;
+  --raio: 20px;
+  --sombra: 0 10px 30px rgba(74, 87, 45, 0.08), 0 2px 6px rgba(74, 87, 45, 0.05);
+  --serifa: "Fraunces", Georgia, serif;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--creme);
+  color: var(--texto);
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 17px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 { font-family: var(--serifa); font-weight: 600; line-height: 1.15; margin: 0; }
+[hidden] { display: none !important; }
+
+/* ================= Modelo ================= */
+.modelo .m-container { width: 100%; max-width: 760px; margin: 0 auto; padding: 0 20px; }
+.modelo .m-topo { text-align: center; padding: 56px 0 36px; }
+
+.modelo .m-avatar {
+  width: 148px; height: 148px; margin: 0 auto 22px;
+  border-radius: 50%; overflow: hidden;
+  background: var(--oliva-claro);
+  border: 5px solid var(--branco);
+  box-shadow: var(--sombra);
+  display: flex; align-items: center; justify-content: center;
+}
+.modelo .m-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.modelo .m-iniciais { font-family: var(--serifa); font-size: 52px; font-weight: 600; color: var(--oliva); letter-spacing: 1px; }
+
+.modelo .m-nome { font-size: clamp(2.1rem, 7vw, 2.9rem); overflow-wrap: anywhere; }
+.modelo .m-profissao {
+  margin: 8px 0 0; color: var(--oliva); font-weight: 600;
+  font-size: 0.85rem; letter-spacing: 0.14em; text-transform: uppercase;
+}
+.modelo .m-apresentacao { margin: 22px auto 0; max-width: 580px; color: var(--texto-suave); white-space: pre-line; }
+
+.modelo .m-agenda { padding: 12px 0 56px; }
+.modelo .m-titulo-agenda { text-align: center; font-size: clamp(1.6rem, 5.5vw, 2rem); margin-bottom: 6px; }
+.modelo .m-sub { text-align: center; color: var(--texto-suave); margin: 0 0 22px; font-size: 0.95rem; }
+
+.modelo .m-cartao { background: var(--branco); border-radius: var(--raio); box-shadow: var(--sombra); padding: 10px; overflow: hidden; }
+.modelo .m-cartao iframe {
+  display: block; width: 100%; height: 720px; border: 0;
+  border-radius: calc(var(--raio) - 8px); background: var(--branco);
+}
+.modelo .m-agenda-vazia {
+  border: 2px dashed #c9cfb5; border-radius: calc(var(--raio) - 8px);
+  padding: 56px 24px; text-align: center; color: var(--texto-suave);
+}
+.modelo .m-agenda-vazia strong { display: block; font-family: var(--serifa); font-size: 1.25rem; color: var(--oliva); margin-bottom: 6px; }
+.modelo .m-agenda-vazia p { margin: 0; font-size: 0.95rem; }
+
+.modelo .m-confirmar { text-align: center; margin-top: 28px; }
+.modelo .m-confirmar p { margin: 0 auto 14px; max-width: 460px; color: var(--texto-suave); font-size: 0.95rem; }
+
+.modelo .m-btn-whats {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 54px; padding: 14px 30px; border-radius: 999px;
+  background: var(--whats); color: var(--branco);
+  font-weight: 600; font-size: 1.02rem; text-decoration: none;
+  box-shadow: 0 6px 18px rgba(37, 163, 90, 0.28);
+  transition: background 0.2s, transform 0.2s;
+}
+.modelo .m-btn-whats:hover { background: var(--whats-escuro); transform: translateY(-1px); }
+.modelo .m-btn-whats:focus-visible { outline: 3px solid var(--oliva); outline-offset: 3px; }
+.modelo .m-btn-whats svg { width: 22px; height: 22px; flex-shrink: 0; }
+
+.modelo .m-rodape {
+  border-top: 1px solid var(--creme-escuro);
+  padding: 26px 0 34px; text-align: center;
+  color: var(--texto-suave); font-size: 0.88rem;
+}
+.modelo .m-rodape p { margin: 0; }
+
+@media (max-width: 560px) {
+  body { font-size: 16px; }
+  .modelo .m-container { padding: 0 16px; }
+  .modelo .m-topo { padding: 40px 0 28px; }
+  .modelo .m-avatar { width: 124px; height: 124px; }
+  .modelo .m-iniciais { font-size: 44px; }
+  .modelo .m-cartao { padding: 6px; border-radius: 16px; }
+  .modelo .m-cartao iframe { height: 760px; border-radius: 12px; }
+  .modelo .m-agenda-vazia { padding: 40px 18px; }
+  .modelo .m-btn-whats { width: 100%; }
+}
+
+/* ================= Componentes do painel (formulário e página inicial) ================= */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  font: inherit; font-weight: 600; font-size: 0.97rem;
+  border: 0; border-radius: 999px; padding: 12px 22px;
+  cursor: pointer; text-decoration: none; transition: background 0.15s;
+}
+.btn-principal { background: var(--oliva); color: var(--branco); }
+.btn-principal:hover { background: var(--oliva-escuro); }
+.btn-principal:disabled { opacity: 0.6; cursor: wait; }
+.btn-secundario { background: var(--oliva-claro); color: var(--oliva-escuro); }
+.btn-secundario:hover { background: #d9dfc6; }
+.btn:focus-visible { outline: 3px solid var(--oliva); outline-offset: 2px; }
+
+.painel { background: var(--branco); border-radius: var(--raio); box-shadow: var(--sombra); padding: 26px; }

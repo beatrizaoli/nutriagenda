@@ -1,0 +1,25 @@
+# Não há etapa de build: o site é HTML/CSS/JS puro e a API é uma função do Netlify.
+[build]
+  publish = "."
+
+[functions]
+  node_bundler = "esbuild"
+
+# Páginas fixas
+[[redirects]]
+  from = "/editar"
+  to = "/editar.html"
+  status = 200
+
+# Qualquer outro endereço de um nível (ex.: /bea) é o site de uma nutricionista.
+# Arquivos que existem de verdade (index.html, editar.html, assets/...) têm prioridade.
+[[redirects]]
+  from = "/:slug"
+  to = "/perfil.html"
+  status = 200
+
+[[headers]]
+  for = "/editar*"
+  [headers.values]
+    Referrer-Policy = "no-referrer"
+    X-Robots-Tag = "noindex"

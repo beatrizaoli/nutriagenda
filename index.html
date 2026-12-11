@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NutriAgenda · Seu site de agendamento em minutos</title>
+  <meta name="description" content="Crie grátis um site para receber agendamentos de consultas de nutrição, com sua agenda do Google e confirmação pelo WhatsApp.">
+  <meta name="theme-color" content="#f8f4ec">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/base.css">
+  <style>
+    .container { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+    .barra { padding: 18px 0; }
+    .marca { font-family: var(--serifa); font-weight: 600; font-size: 1.2rem; color: var(--oliva-escuro); text-decoration: none; }
+
+    .hero { text-align: center; padding: 48px 0 40px; }
+    .hero h1 { font-size: clamp(2.2rem, 7vw, 3.4rem); max-width: 760px; margin: 0 auto; }
+    .hero h1 em { font-style: italic; color: var(--oliva); font-weight: 400; }
+    .hero p { color: var(--texto-suave); max-width: 560px; margin: 18px auto 28px; font-size: 1.08rem; }
+    .hero .btn { font-size: 1.05rem; padding: 15px 30px; }
+    .hero small { display: block; color: var(--texto-suave); margin-top: 12px; font-size: 0.88rem; }
+
+    .passos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; padding: 16px 0 48px; }
+    .passo { background: var(--branco); border-radius: var(--raio); box-shadow: var(--sombra); padding: 24px; }
+    .passo .num { width: 36px; height: 36px; border-radius: 50%; background: var(--oliva-claro); color: var(--oliva-escuro); font-weight: 600; display: flex; align-items: center; justify-content: center; margin-bottom: 12px; }
+    .passo h2 { font-size: 1.2rem; margin-bottom: 6px; }
+    .passo p { color: var(--texto-suave); margin: 0; font-size: 0.95rem; }
+
+    .meus { margin: 0 auto 48px; max-width: 620px; }
+    .meus h2 { font-size: 1.25rem; margin-bottom: 12px; }
+    .meus ul { list-style: none; margin: 0; padding: 0; }
+    .meus li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; border-top: 1px solid var(--creme-escuro); flex-wrap: wrap; }
+    .meus li:first-child { border-top: 0; }
+    .meus .acoes { display: flex; gap: 8px; }
+    .meus .btn { padding: 8px 16px; font-size: 0.9rem; }
+    .meus .url { color: var(--texto-suave); font-size: 0.88rem; }
+
+    .rodape { border-top: 1px solid var(--creme-escuro); padding: 24px 0 32px; text-align: center; color: var(--texto-suave); font-size: 0.88rem; }
+
+    @media (max-width: 760px) {
+      .passos { grid-template-columns: 1fr; }
+      .hero { padding: 28px 0 32px; }
+      .hero .btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="barra"><a class="marca" href="/">NutriAgenda</a></div>
+
+    <section class="hero">
+      <h1>Seu site de nutrição, com <em>agenda online</em>, pronto em minutos</h1>
+      <p>Preencha um formulário e ganhe uma página com sua foto, sua apresentação, seus horários do Google Agenda e um botão para o paciente confirmar a consulta pelo WhatsApp.</p>
+      <a class="btn btn-principal" href="/editar">Criar meu site</a>
+      <small>Sem programação e sem cadastro com senha.</small>
+    </section>
+
+    <section class="painel meus" id="meus" hidden>
+      <h2>Seus sites neste navegador</h2>
+      <ul id="lista"></ul>
+    </section>
+
+    <section class="passos" aria-label="Como funciona">
+      <div class="passo">
+        <div class="num">1</div>
+        <h2>Preencha seus dados</h2>
+        <p>Nome, foto, um texto curto sobre você e o seu WhatsApp. Você vê a prévia enquanto preenche.</p>
+      </div>
+      <div class="passo">
+        <div class="num">2</div>
+        <h2>Conecte sua agenda</h2>
+        <p>Crie uma agenda de agendamentos no Google Agenda e cole o link. Os pacientes escolhem o horário direto no seu site.</p>
+      </div>
+      <div class="passo">
+        <div class="num">3</div>
+        <h2>Compartilhe</h2>
+        <p>Seu site ganha um endereço próprio, como <strong>/seu-nome</strong>, para colocar na bio e enviar aos pacientes.</p>
+      </div>
+    </section>
+  </div>
+
+  <footer class="rodape"><div class="container">© <span id="ano"></span> NutriAgenda</div></footer>
+
+  <script>
+    document.getElementById("ano").textContent = new Date().getFullYear();
+    try {
+      var sites = JSON.parse(localStorage.getItem("nutriagenda:sites")) || [];
+      if (sites.length) {
+        var lista = document.getElementById("lista");
+        sites.forEach(function (s) {
+          var li = document.createElement("li");
+          var info = document.createElement("div");
+          var nome = document.createElement("strong");
+          nome.textContent = s.nome || s.slug;
+          var url = document.createElement("div");
+          url.className = "url";
+          url.textContent = location.host + "/" + s.slug;
+          info.append(nome, url);
+          var acoes = document.createElement("div");
+          acoes.className = "acoes";
+          var ver = document.createElement("a");
+          ver.className = "btn btn-secundario"; ver.href = "/" + encodeURIComponent(s.slug); ver.textContent = "Ver site";
+          var ed = document.createElement("a");
+          ed.className = "btn btn-principal"; ed.href = "/editar?s=" + encodeURIComponent(s.slug) + "#t=" + encodeURIComponent(s.token); ed.textContent = "Editar";
+          acoes.append(ver, ed);
+          li.append(info, acoes);
+          lista.appendChild(li);
+        });
+        document.getElementById("meus").hidden = false;
+      }
+    } catch (e) { /* sem armazenamento local */ }
+  </script>
+</body>
+</html>
